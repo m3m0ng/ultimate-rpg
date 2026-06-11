@@ -120,7 +120,7 @@ export function runCombat(character: Character, enemy: Enemy, choose: SkillChoos
       let skill: Skill;
       if (actor === player) {
         const i = usable.length ? choose(usable, actor, other) : -1;
-        skill = i >= 0 && i < usable.length ? usable[i] : basicAttack;
+        skill = i >= 0 && i < usable.length ? usable[i]! : basicAttack;
       } else {
         skill = usable[0] ?? basicAttack;
       }
