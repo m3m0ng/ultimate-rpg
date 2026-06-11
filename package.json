@@ -1,0 +1,32 @@
+{
+  "name": "ultimate-rpg",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "bin": { "ultimate-rpg": "dist/cli.js" },
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "start": "tsx src/cli.ts",
+    "sim": "tsx scripts/combat-sim.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "http://local_proxy@127.0.0.1:34183/git/m3m0ng/ultimate-rpg"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.8"
+  }
+}
