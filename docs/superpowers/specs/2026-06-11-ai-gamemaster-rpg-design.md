@@ -16,8 +16,10 @@ code enforces.
 
 Starter village → in-fiction personality test (5–6 narrative questions with no
 obvious "right" answers) → initial job + 2 starter skills generated → free
-exploration with AI-driven scenes and choices → 2–3 combat encounters → learn
-1–2 new skills via the skill forge → first job evolution moment → slice ends.
+exploration with AI-driven scenes and choices → 1–2 story mini-fights → learn
+1–2 new skills via the skill forge → chapter boss fight (major milestone:
+level up, stat growth shaped by play) → first job evolution moment → slice
+ends.
 
 Out of scope: multiplayer, graphics, audio, equipment, economy, persistent
 world beyond one local save file.
@@ -44,7 +46,7 @@ world beyond one local save file.
 
 Source of truth for all game state.
 
-- **Character**: level, XP, six stats (VIT, STR, DEX, MAG, SPD, CHA), current
+- **Character**: level (milestone-driven, no XP), six stats (VIT, STR, DEX, MAG, SPD, CHA), current
   job, learned skills (max 6 equipped; extras live in a skill library),
   HP/MP, inventory, three passive-skill slots (FIFO by acquisition level).
 - **Combat resolver**: turn-based; executes skill effects from structured data
@@ -83,6 +85,34 @@ content so the game never crashes.
   AI.
 - `powerScore` is always computed by the validator, never accepted from the
   AI.
+
+## Progression: milestone-only, no grind
+
+There is no XP and no kill-count grinding. The game is story-first (CLI/text),
+so the character grows only at **milestones** — story beats the AI gamemaster
+authors: surviving a boss, completing an arc, making a major personal
+decision.
+
+- **Major milestones** (boss defeated, arc completed): level up — stat growth
+  shaped by how the player acted during the arc (fought physically → STR/VIT,
+  talked their way through → CHA, etc.), plus a skill forge trigger.
+- **Minor milestones** (significant scenes, mini-fights, big choices): smaller
+  rewards — a single stat bump, a skill upgrade, or personality tags.
+- **Passive-skill milestones** occur at fixed levels as described below.
+- "Level" remains as a numeric anchor for the balance budget, but it only
+  moves at major milestones.
+
+### Combat structure (Octopath-flavored, story-driven)
+
+- **Boss fights**: the combat centerpiece — full tactical turn-based fights,
+  roughly one per chapter/arc.
+- **Story mini-fights**: shorter tactical fights (ambushes, duels, escorts)
+  when the narrative calls for them.
+- **No filler wild encounters.** If the AI injects a roaming-monster event, it
+  is rare and always counts as a minor milestone — every fight that happens
+  matters; none exist for grinding.
+- Minor conflicts outside these resolve narratively via stat checks (a roll
+  modified by stats and personality, narrated by the AI).
 
 ## Skill system: active vs passive
 
